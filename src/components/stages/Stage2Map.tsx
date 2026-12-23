@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { CuteImage } from '../ui/CuteImage';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin,
@@ -40,6 +41,26 @@ export function Stage2Map({ onNextStage }: Stage2MapProps) {
   const { jopawGallery, cities } = SCRAPBOOK_DATA;
   const currentJopaw = jopawGallery[jopawIndex];
   const hasViewedAllJopaw = viewedJopaw.length === jopawGallery.length;
+  // Preload foto berikutnya biar pas di-tap langsung muncul
+  useEffect(() => {
+    const nextJopaw = jopawGallery[(jopawIndex + 1) % jopawGallery.length];
+    if (nextJopaw) {
+      const img = new Image();
+      img.src = nextJopaw.src;
+    }
+  }, [jopawIndex, jopawGallery]);
+
+  useEffect(() => {
+    if (!selectedCity) return;
+    const dateItem = selectedCity.dates[selectedDateIndex];
+    if (!dateItem) return;
+    dateItem.media.forEach((m) => {
+      if (m.type === 'image') {
+        const img = new Image();
+        img.src = m.src;
+      }
+    });
+  }, [selectedCity, selectedDateIndex]);
 
   const goToJopaw = (nextIdx: number) => {
     setJopawIndex(nextIdx);
@@ -123,7 +144,7 @@ export function Stage2Map({ onNextStage }: Stage2MapProps) {
                 className="cursor-pointer rounded-xl bg-white p-3 pb-5 shadow-paper border border-pink-soft/60 select-none active:scale-[0.98] transition-transform"
               >
                 <div className="aspect-[4/5] w-full overflow-hidden rounded-lg bg-pink-pale">
-                  <img
+                  <CuteImage
                     src={currentJopaw.src}
                     alt={currentJopaw.caption}
                     className="h-full w-full object-cover object-top"
@@ -484,7 +505,7 @@ export function Stage2Map({ onNextStage }: Stage2MapProps) {
                   <div className="rounded-2xl bg-white p-2.5 shadow-paper border border-pink-soft/70">
                     <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-pink-pale">
                       {activeMedia.type === 'image' ? (
-                        <img
+                        <CuteImage
                           src={activeMedia.src}
                           alt={activeDate.title}
                           style={{
