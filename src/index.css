@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palet Pastel Pink Scrapbook */
+  --color-paper: #FFF8F6;
+  --color-pink-pale: #FFE5EC;
+  --color-pink-soft: #FFC2D1;
+  --color-pink-main: #FF8FAB;
+  --color-pink-pop: #FB6F92;
+  
+  /* Warna Aksen Sticky Notes & Washi Tape */
+  --color-note-yellow: #FFF3B0;
+  --color-note-mint: #D8F3DC;
+  --color-note-lavender: #E2D1F9;
+
+  /* Warna Tinta */
+  --color-ink: #4A353B;
+  --color-ink-muted: #8C6D76;
+
+  /* Font Family */
+  --font-sans: "Quicksand", sans-serif;
+  --font-handwriting: "Caveat", cursive;
+}
+
+@layer utilities {
+  .bg-scrapbook-dots {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(var(--color-pink-soft) 1.3px, transparent 1.3px);
+    background-size: 20px 20px;
+  }
+
+  /* Shadow lembut khas potongan kertas bertumpuk */
+  .shadow-paper {
+    box-shadow: 0 8px 20px -4px rgba(74, 53, 59, 0.08), 0 2px 6px -1px rgba(255, 143, 171, 0.15);
+  }
+}
