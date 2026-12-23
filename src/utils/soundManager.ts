@@ -9,12 +9,30 @@ let bgmAudio: HTMLAudioElement | null = null;
 let introAudio: HTMLAudioElement | null = null;
 let isMuted = false;
 
+// Preload supaya tidak ada jeda fetch/decode pas dipanggil
+const sfxCache: Partial<Record<SfxName, HTMLAudioElement>> = {};
+
+export const preloadSfx = (name: SfxName) => {
+  if (typeof window === 'undefined') return;
+  if (!sfxCache[name]) {
+    const audio = new Audio(SFX_PATHS[name]);
+    audio.preload = 'auto';
+    audio.load();
+    sfxCache[name] = audio;
+  }
+};
+
 export const getMuted = () => isMuted;
 
 export const playSfx = (name: SfxName, volume = 0.6) => {
   if (isMuted) return;
-  const audio = new Audio(SFX_PATHS[name]);
+  let audio = sfxCache[name];
+  if (!audio) {
+    audio = new Audio(SFX_PATHS[name]);
+    sfxCache[name] = audio;
+  }
   audio.volume = volume;
+  audio.currentTime = 0;
   audio.play().catch(() => {
     // Abaikan jika file belum ada atau diblokir browser
   });

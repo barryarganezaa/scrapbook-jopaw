@@ -4,7 +4,8 @@ import confetti from 'canvas-confetti';
 import { Heart, Lock, Sparkles, HelpCircle } from 'lucide-react';
 import { SCRAPBOOK_DATA } from '../../data/scrapbookContent';
 import { WashiTape } from '../ui/WashiTape';
-import { playSfx } from '../../utils/soundManager';
+import { playSfx, preloadSfx } from '../../utils/soundManager';
+import { useEffect } from 'react';
 
 interface Stage1GateProps {
   onUnlock: () => void;
@@ -19,6 +20,10 @@ export function Stage1Gate({ onUnlock }: Stage1GateProps) {
 
   const { gate } = SCRAPBOOK_DATA;
 
+  useEffect(() => {
+    preloadSfx('confetti');
+  }, []);
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isUnlocked) return;
@@ -30,13 +35,14 @@ export function Stage1Gate({ onUnlock }: Stage1GateProps) {
       setIsUnlocked(true);
 
       playSfx('confetti', 0.65);
-      // Ledakan confetti pastel pink & putih
-      confetti({
-        particleCount: 70,
-        spread: 65,
-        origin: { y: 0.6 },
-        colors: ['#FF8FAB', '#FFC2D1', '#FB6F92', '#FFF3B0', '#FFFFFF'],
-      });
+      setTimeout(() => {
+        confetti({
+          particleCount: 70,
+          spread: 65,
+          origin: { y: 0.6 },
+          colors: ['#FF8FAB', '#FFC2D1', '#FB6F92', '#FFF3B0', '#FFFFFF'],
+        });
+      }, 80);
 
       // Delay sebentar biar animasi unlock & confetti kelihatan sebelum pindah halaman
       setTimeout(() => {

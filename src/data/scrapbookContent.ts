@@ -302,10 +302,10 @@ export const SCRAPBOOK_DATA = {
     },
   ],
   letter: {
-    greeting: 'Hai kamu,',
+    greeting: 'Hai jopaw,',
     paragraphs: [
-      'Makasih ya udah mau buka halaman baru lagi bareng aku. Kemarin-kemarin jadi pelajaran berharga banget buat kita berdua.',
-      'Nggak perlu terburu-buru buat kembaliin semuanya kaya dulu lagi, aku cuma pengen kita jalanin hari-hari ke depan dengan lebih sabar, lebih jujur, dan tetap seru kayak dulu.',
+      'Makasih ya masih mau berurusan lagi sama aku. Kemarin-kemarin jadi pelajaran berharga banget buat kita berdua.',
+      'Nggak perlu terburu-buru buat kembaliin semuanya kaya dulu lagi, aku cuma pengen kita jalanin hari-hari ke depan dengan lebih sabar, lebih jujur, saling commit satu sama lain, dan tetap seru kayak dulu.',
     ],
     closing: 'Selamat datang kembali jopaa 🌸',
     stickyNotes: [
@@ -314,8 +314,8 @@ export const SCRAPBOOK_DATA = {
     ],
   },
   ending: {
-    question: 'Jadi, siap mulai halaman baru bareng lagi?',
+    question: 'Jadi, siap mulai hubungan lagi?',
     ticketTitle: 'OFFICIAL COMEBACK TICKET',
-    ticketSubtitle: 'Berlaku seumur hidup — No Refund & No Kabur-kaburan',
+    ticketSubtitle: 'Berlaku selama lama nya yaa - No Refund & No Kabur-kaburan',
   },
 };

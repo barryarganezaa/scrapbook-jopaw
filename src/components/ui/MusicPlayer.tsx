@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Music, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 
 interface MusicPlayerProps {
   isPlaying: boolean;
@@ -9,21 +9,25 @@ interface MusicPlayerProps {
 export function MusicPlayer({ isPlaying, onToggle }: MusicPlayerProps) {
   return (
     <motion.button
-      initial={{ opacity: 0, scale: 0.5, y: -20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      whileTap={{ scale: 0.9 }}
+      type="button"
       onClick={onToggle}
-      aria-label={isPlaying ? 'Matikan musik' : 'Putar musik'}
-      className="fixed top-4 right-4 z-50 flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-xs font-bold text-ink border-2 border-pink-soft shadow-paper backdrop-blur-sm cursor-pointer"
+      whileTap={{ scale: 0.92 }}
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      aria-label={isPlaying ? 'Matikan musik' : 'Nyalakan musik'}
+      className="fixed top-3.5 right-3.5 z-40 flex h-9 w-9 sm:h-auto sm:w-auto items-center justify-center gap-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-pink-soft text-pink-pop shadow-sm hover:bg-pink-pale transition-colors cursor-pointer sm:px-3 sm:py-1.5"
     >
       <motion.span
-        animate={isPlaying ? { rotate: [0, -10, 10, 0] } : { rotate: 0 }}
-        transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-        className="flex h-6 w-6 items-center justify-center rounded-full bg-pink-main text-white"
+        animate={isPlaying ? { scale: [1, 1.15, 1] } : { scale: 1 }}
+        transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
+        className="flex items-center justify-center"
       >
-        {isPlaying ? <Music size={13} /> : <VolumeX size={13} />}
+        {isPlaying ? <Volume2 size={16} /> : <VolumeX size={16} className="text-ink-muted" />}
       </motion.span>
-      <span>{isPlaying ? 'Playing' : 'Muted'}</span>
+
+      <span className="hidden sm:inline text-xs font-bold text-ink">
+        {isPlaying ? 'Playing' : 'Muted'}
+      </span>
     </motion.button>
   );
 }

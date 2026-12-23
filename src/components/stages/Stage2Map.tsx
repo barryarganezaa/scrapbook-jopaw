@@ -41,6 +41,8 @@ export function Stage2Map({ onNextStage }: Stage2MapProps) {
   const { jopawGallery, cities } = SCRAPBOOK_DATA;
   const currentJopaw = jopawGallery[jopawIndex];
   const hasViewedAllJopaw = viewedJopaw.length === jopawGallery.length;
+  const hasVisitedAllCities = visitedCities.length === cities.length;
+
   // Preload foto berikutnya biar pas di-tap langsung muncul
   useEffect(() => {
     const nextJopaw = jopawGallery[(jopawIndex + 1) % jopawGallery.length];
@@ -428,12 +430,29 @@ export function Stage2Map({ onNextStage }: Stage2MapProps) {
                 </button>
 
                 <motion.button
-                  whileTap={{ scale: 0.95 }}
+                  type="button"
+                  disabled={!hasVisitedAllCities}
+                  whileTap={hasVisitedAllCities ? { scale: 0.95 } : undefined}
+                  animate={hasVisitedAllCities ? { scale: [1, 1.06, 1] } : { scale: 1 }}
+                  transition={{ duration: 0.35 }}
                   onClick={onNextStage}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-pink-main px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-pink-pop transition-colors cursor-pointer"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${
+                    hasVisitedAllCities
+                      ? 'bg-pink-main text-white shadow-sm hover:bg-pink-pop cursor-pointer'
+                      : 'bg-pink-pale text-ink-muted border border-pink-soft cursor-not-allowed'
+                  }`}
                 >
-                  Lanjut
-                  <ArrowRight size={15} />
+                  {hasVisitedAllCities ? (
+                    <>
+                      Lanjut
+                      <ArrowRight size={15} />
+                    </>
+                  ) : (
+                    <>
+                      <Lock size={14} />
+                      Buka semua ({visitedCities.length}/{cities.length})
+                    </>
+                  )}
                 </motion.button>
               </div>
             </div>
